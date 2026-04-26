@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Currículo</title>
+    <link rel="stylesheet" href="curriculo.css">
+</head>
+<body>
+
+<div id="curriculo"></div>
+
+<button onclick="window.print()">Imprimir</button>
+
+<script>
+let dados = JSON.parse(localStorage.getItem("curriculo"));
+
+if (!dados) {
+    document.getElementById("curriculo").innerHTML = "<p>Nenhum currículo encontrado.</p>";
+} else {
+
+    let cursosHTML = "";
+    if (dados.cursos && dados.cursos.length > 0) {
+        cursosHTML = `
+            <ul>
+                ${dados.cursos.map(c => `<li>${c}</li>`).join("")}
+            </ul>
+        `;
+    } else {
+        cursosHTML = "<p>Nenhum curso informado</p>";
+    }
+
+    let experienciaHTML = "";
+    if (dados.experiencia && dados.experiencia.length > 0) {
+        experienciaHTML = `
+            <ul>
+                ${dados.experiencia.map(e => `<li>${e}</li>`).join("")}
+            </ul>
+        `;
+    } else {
+        experienciaHTML = "<p>Nenhuma experiência informada</p>";
+    }
+
+    let html = `
+        <h1>${dados.nome}</h1>
+
+        <p><strong>Email:</strong> ${dados.email}</p>
+        <p><strong>Telefone:</strong> ${dados.telefone}</p>
+
+        <h2>Formação</h2>
+        <p>${dados.formacao || "Não informado"}</p>
+
+        <h2>Cursos</h2>
+        ${cursosHTML}
+
+        <h2>Experiência</h2>
+        ${experienciaHTML}
+    `;
+
+    document.getElementById("curriculo").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
